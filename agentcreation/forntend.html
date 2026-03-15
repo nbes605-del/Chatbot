@@ -1,0 +1,8 @@
+<div id="chat-box">
+
+</div> <input type="text" id="user-input" placeholder="Type a message..."> <button onclick="sendMessage()">Send</button>
+<script> 
+    async function sendMessage(){
+        const input = document.getElementById('user-input').value; // 1. Send message to your Python Backend
+         const response = await fetch('http://localhost:5000/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: input }) }); const data = await response.json(); // 2. Display the bot's reply
+        document.getElementById('chat-box').innerHTML += `<p>Bot: ${data.reply}</p>`; } </script>
